@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ecommerce-Style Image Gallery</title>
+  <link rel="stylesheet" href="styles.css">
+
+  
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <style>
+    
+    .viewer .nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0,0,0,0.5);
+      color: #fff;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 18px;
+      transition: background 0.2s ease;
+    }
+    .viewer .nav-btn:hover {
+      background: rgba(0,0,0,0.8);
+    }
+    .viewer .prev {
+      left: 10px;
+    }
+    .viewer .next {
+      right: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="product grid">
+      
+      
+      <div>
+        <div class="viewer">
+          <img id="mainImage" src="img/img1.jpg" alt="Main Product">
+          
+          
+          <button class="nav-btn prev">❮</button>
+          <button class="nav-btn next">❯</button>
+        </div>
+
+        <div class="thumbs">
+          <div class="thumb active"><img src="img/img1.jpg" data-large="img/img1.jpg" alt=""></div>
+          <div class="thumb"><img src="img/img2.jpg" data-large="img/img2.jpg" alt=""></div>
+          <div class="thumb"><img src="img/img3.jpg" data-large="img/img3.jpg" alt=""></div>
+          <div class="thumb"><img src="img/img4.jpg" data-large="img/img4.jpg" alt=""></div>
+          <div class="thumb"><img src="img/img5.jpg" data-large="img/img5.jpg" alt=""></div>
+          <div class="thumb"><img src="img/img6.jpg" data-large="img/img6.jpg" alt=""></div>
+        </div>
+      </div>
+
+      
+      <div class="info">
+        <h1>MacBook Air M4</h1>
+        <p class="muted">13-Inch</p>
+        <p class="muted">MacBook Air with the M4 chip lets you blaze through everything you're into while delivering up to 18 hours of battery life. And you have four gorgeous colors to choose from, including a stunning Sky Blue. With the perfectly portable MacBook Air, you'll be ready to take on just about anything, anywhere..</p>
+        <p class="price">₱64,990</p>
+        <button class="btn">Add to Cart</button>
+        <button class="btn">Buy Now</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    $(document).ready(function(){
+      let thumbs = $(".thumb img");
+      let currentIndex = 0;
+
+      function showImage(index){
+        let newSrc = $(thumbs[index]).attr("data-large");
+        $("#mainImage").fadeOut(200, function(){
+          $(this).attr("src", newSrc).fadeIn(200);
+        });
+        $(".thumb").removeClass("active");
+        $(thumbs[index]).parent().addClass("active");
+        currentIndex = index;
+      }
+
+      
+      thumbs.click(function(){
+        let index = thumbs.index(this);
+        showImage(index);
+      });
+
+      
+      $(".prev").click(function(){
+        let newIndex = (currentIndex - 1 + thumbs.length) % thumbs.length;
+        showImage(newIndex);
+      });
+
+      
+      $(".next").click(function(){
+        let newIndex = (currentIndex + 1) % thumbs.length;
+        showImage(newIndex);
+      });
+    });
+  </script>
+</body>
+</html>
